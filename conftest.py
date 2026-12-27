@@ -20,6 +20,7 @@ def base_url():
 
 @pytest.fixture(scope="session")
 def account():
+    # GitHub Actions has no keyboard input, so it supplies the demo login here.
     if not sys.stdin.isatty():
         username = os.getenv("SAUCE_DEMO_USERNAME")
         password = os.getenv("SAUCE_DEMO_PASSWORD")
@@ -30,7 +31,6 @@ def account():
             )
         return DemoAccount(username, password)
 
-    # Ask once for the whole run when a terminal is available.
     print("\nSauceDemo authentication required")
     print("Use the demo credentials listed at https://www.saucedemo.com/")
     username = input("Enter username: ").strip()
@@ -46,9 +46,10 @@ def account():
 
 @pytest.fixture
 def products(account, page):
-    # Reuse the credentials, but sign in on a fresh page for every test.
+    # Start each test with a fresh cart, even though the login stays the same.
     login = LoginPage(page)
     error = login.sign_in(account)
     if error:
+        # Every test needs a valid login. Stop after the first rejection.
         pytest.exit(f"Login rejected. {error}", returncode=1)
     return ProductsPage(page)

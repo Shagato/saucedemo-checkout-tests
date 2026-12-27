@@ -2,14 +2,14 @@ from playwright.sync_api import expect
 
 
 def product_row(page, name):
-    # Choose the row by its product name so we click the right button.
+    # Several products have the same buttons. Find the product by name first.
     title = page.get_by_text(name, exact=True)
     return page.locator('[data-test="inventory-item"]').filter(has=title)
 
 
 def check_items(page, prices):
-    # The cart and checkout overview show the same product rows.
     rows = page.locator('[data-test="inventory-item"]')
+    # Checking the count also catches extra items in the order.
     expect(rows).to_have_count(len(prices))
     for name, price in prices.items():
         row = product_row(page, name)
@@ -29,6 +29,7 @@ class LoginPage:
 
         products = self.page.get_by_text("Products", exact=True)
         error = self.page.locator('[data-test="error"]')
+        # A rejected login shows an error instead of opening Products.
         expect(products.or_(error)).to_be_visible()
         if error.is_visible():
             return error.inner_text().strip()

@@ -2,7 +2,6 @@ import pytest
 
 
 def review_order(products, prices):
-    # Each product is added once. The cart badge should match the number added.
     for name in prices:
         products.add(name)
 
@@ -41,7 +40,7 @@ def test_three_items(products):
 
 
 def test_subtotal_precision(products):
-    # Add these four items in this order to reproduce BUG-002.
+    # Keep this order to reproduce the extra decimal places in BUG-002.
     prices = {
         "Sauce Labs Backpack": "$29.99",
         "Sauce Labs Bike Light": "$9.99",
@@ -50,6 +49,7 @@ def test_subtotal_precision(products):
     }
     checkout = review_order(products, prices)
     total = checkout.item_total()
+    # Only this exact display error is expected. Any other wrong total must fail.
     if total == "Item total: $105.96000000000001":
         pytest.xfail("BUG-002: Extra decimal places in the item total")
     assert total == "Item total: $105.96"
