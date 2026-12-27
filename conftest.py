@@ -1,3 +1,4 @@
+import os
 import sys
 from getpass import getpass
 
@@ -19,10 +20,17 @@ def base_url():
 
 @pytest.fixture(scope="session")
 def account():
-    # Ask once for the whole run.
     if not sys.stdin.isatty():
-        pytest.exit("Run pytest in an interactive terminal.", returncode=1)
+        username = os.getenv("SAUCE_DEMO_USERNAME")
+        password = os.getenv("SAUCE_DEMO_PASSWORD")
+        if not username or not password:
+            pytest.exit(
+                "Run pytest in an interactive terminal or set both SauceDemo environment variables.",
+                returncode=1,
+            )
+        return DemoAccount(username, password)
 
+    # Ask once for the whole run when a terminal is available.
     print("\nSauceDemo authentication required")
     print("Use the demo credentials listed at https://www.saucedemo.com/")
     username = input("Enter username: ").strip()

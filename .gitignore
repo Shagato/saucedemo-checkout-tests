@@ -8,3 +8,8 @@
 !/conftest.py
 !/pages.py
 !/test_cart.py
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/playwright.yml

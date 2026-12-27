@@ -81,6 +81,16 @@ Save any evidence you need before running the suite again.
 - **FAILED** means a check failed outside the known result, or the
   known failure was run explicitly with `--runxfail`.
 
+## GitHub Actions
+
+The Playwright tests workflow runs on pushes to `main` and pull requests
+targeting `main`. It can also be started from the Actions tab. The workflow
+installs the pinned packages and Chromium, then runs the same six tests.
+
+GitHub Actions supplies the public SauceDemo demo login through
+`SAUCE_DEMO_USERNAME` and `SAUCE_DEMO_PASSWORD`. Running pytest in a terminal
+still prompts for both values and hides the password.
+
 ## Coverage
 
 | Scenario | Checks |
