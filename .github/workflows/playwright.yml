@@ -30,4 +30,4 @@ jobs:
         env:
           SAUCE_DEMO_USERNAME: standard_user
           SAUCE_DEMO_PASSWORD: secret_sauce
-        run: python -m pytest -v -rx
+        run: python -m pytest -v -rA --tb=short

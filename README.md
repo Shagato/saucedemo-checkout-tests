@@ -30,7 +30,7 @@ python -m playwright install chromium
 With the environment active, run all six tests in headless Chromium.
 
 ```bash
-python -m pytest -v -rx
+python -m pytest -v -rA --tb=short
 ```
 
 For a visible browser, append `--headed --slowmo 600`.

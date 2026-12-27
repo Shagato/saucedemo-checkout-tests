@@ -49,10 +49,14 @@ def test_subtotal_precision(products):
     }
     checkout = review_order(products, prices)
     total = checkout.item_total()
+    expected = "$105.96"
+    actual = total.removeprefix("Item total: ")
+    message = f"Expected: {expected} | Actual: {actual}"
+
     # Only this exact display error is expected. Any other wrong total must fail.
     if total == "Item total: $105.96000000000001":
-        pytest.xfail("BUG-002: Extra decimal places in the item total")
-    assert total == "Item total: $105.96"
+        pytest.xfail(f"BUG-002 | {message}")
+    assert total == f"Item total: {expected}", f"Checkout subtotal | {message}"
 
 
 def test_removed_item_is_excluded_from_checkout(products):
