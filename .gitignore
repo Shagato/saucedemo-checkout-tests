@@ -13,3 +13,19 @@
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/playwright.yml
+
+# Keep only the reviewed workbook and screenshots.
+!/qa-evidence/
+/qa-evidence/*
+!/qa-evidence/QA-Report.xlsx
+!/qa-evidence/screenshots/
+/qa-evidence/screenshots/*
+!/qa-evidence/screenshots/BUG-001-empty-order.png
+!/qa-evidence/screenshots/BUG-002-playwright.png
+!/qa-evidence/screenshots/BUG-002-subtotal.png
+!/qa-evidence/screenshots/BUG-003-cart-after-logout.png
+!/qa-evidence/screenshots/BUG-008-name-fields.png
+!/qa-evidence/screenshots/BUG-009-surname.png
+!/qa-evidence/screenshots/BUG-010-required-field.png
+!/qa-evidence/screenshots/BUG-011-finish.png
+!/qa-evidence/screenshots/BUG-012-product-details.png

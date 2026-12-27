@@ -119,6 +119,17 @@ before starting another run.
 | Remove a product | Only the remaining item and its price reach checkout. |
 | Cancel on Overview | Both products stay in the cart and checkout can restart. |
 
+## Manual tests and evidence
+
+Open [QA-Report.xlsx](qa-evidence/QA-Report.xlsx) in a spreadsheet app.
+The three tabs cover bug reports, checkout cases and authentication API scenarios.
+The API examples use a placeholder URL and have not been run.
+
+Use the bug ID to find the corresponding [screenshots](qa-evidence/screenshots/).
+For example, checkout case CO-11 links to BUG-002. Compare the
+[subtotal on Overview](qa-evidence/screenshots/BUG-002-subtotal.png) with
+the [Playwright failure screenshot](qa-evidence/screenshots/BUG-002-playwright.png).
+
 ## Where to start reading the code
 
 Start with [test_two_items](test_cart.py). It lists the products and prices.
