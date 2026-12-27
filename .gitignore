@@ -1,0 +1,10 @@
+# Only these project files belong in the repository.
+# Add a new entry here when adding a source file.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/pytest.ini
+!/conftest.py
+!/pages.py
+!/test_cart.py
