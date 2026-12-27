@@ -41,4 +41,4 @@ The four-item subtotal displays `$105.96000000000001` instead of `$105.96`.
 Only this exact mismatch is marked as an expected failure.
 Other demo accounts can fail earlier when adding products or entering checkout details.
 
-[GitHub Actions](https://github.com/Shagato/saucedemo-checkout-tests/actions/workflows/playwright.yml) · [QA workbook](qa-evidence/QA-Report.xlsx) · [Screenshots](qa-evidence/screenshots/)
+[View test runs on GitHub Actions](https://github.com/Shagato/saucedemo-checkout-tests/actions/workflows/playwright.yml)
