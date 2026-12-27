@@ -40,7 +40,6 @@ def test_three_items(products):
 
 
 def test_subtotal_precision(products):
-    # Keep this order to reproduce the extra decimal places in BUG-002.
     prices = {
         "Sauce Labs Backpack": "$29.99",
         "Sauce Labs Bike Light": "$9.99",
@@ -53,7 +52,6 @@ def test_subtotal_precision(products):
     actual = total.removeprefix("Item total: ")
     message = f"Expected: {expected} | Actual: {actual}"
 
-    # Only this exact display error is expected. Any other wrong total must fail.
     if total == "Item total: $105.96000000000001":
         pytest.xfail(f"BUG-002 | {message}")
     assert total == f"Item total: {expected}", f"Checkout subtotal | {message}"

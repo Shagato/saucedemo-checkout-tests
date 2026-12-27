@@ -36,8 +36,9 @@ python -m pytest -v -rA --tb=short
 For a visible browser, append `--headed --slowmo 600`.
 When prompted, enter the public demo username `standard_user` and password `secret_sauce`.
 
-**Expected result with BUG-002 present:** `5 passed, 1 xfailed`.
+**Expected result for `standard_user` with BUG-002 present:** `5 passed, 1 xfailed`.
 The four-item subtotal displays `$105.96000000000001` instead of `$105.96`.
 Only this exact mismatch is marked as an expected failure.
+Other demo accounts can fail earlier when adding products or entering checkout details.
 
 [GitHub Actions](https://github.com/Shagato/saucedemo-checkout-tests/actions/workflows/playwright.yml) · [QA workbook](qa-evidence/QA-Report.xlsx) · [Screenshots](qa-evidence/screenshots/)

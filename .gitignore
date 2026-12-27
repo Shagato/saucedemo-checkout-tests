@@ -1,5 +1,3 @@
-# Only these project files belong in the repository.
-# Add a new entry here when adding a source file.
 /*
 !/.gitignore
 !/README.md
@@ -14,7 +12,6 @@
 /.github/workflows/*
 !/.github/workflows/playwright.yml
 
-# Keep only the reviewed workbook and screenshots.
 !/qa-evidence/
 /qa-evidence/*
 !/qa-evidence/QA-Report.xlsx
